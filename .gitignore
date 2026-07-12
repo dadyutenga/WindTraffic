@@ -22,6 +22,10 @@ dist-v4/
 *.msix
 !installer/**
 
+## Npcap binary (do not commit free edition — redistribution restricted)
+third_party/npcap/*.exe
+!third_party/npcap/README.md
+
 ## .NET
 *.user
 *.userosscache

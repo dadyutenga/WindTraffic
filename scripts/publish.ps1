@@ -1,9 +1,11 @@
 # Publish WindTraffic as a self-contained single-file win-x64 build.
-# Optionally compile the Inno Setup installer if ISCC is on PATH.
+# Optionally fetch Npcap + compile Inno Setup installer.
 param(
     [string]$Configuration = "Release",
     [string]$Version = "1.0.0",
-    [switch]$Installer
+    [switch]$Installer,
+    [switch]$FetchNpcap,
+    [switch]$SkipNpcap
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,6 +13,8 @@ $Root = Split-Path -Parent $PSScriptRoot
 $Project = Join-Path $Root "WindTraffic\WindTraffic.csproj"
 $OutDir = Join-Path $Root "publish\win-x64"
 $DistDir = Join-Path $Root "dist"
+$NpcapDir = Join-Path $Root "third_party\npcap"
+$NpcapInstaller = Join-Path $NpcapDir "npcap-installer.exe"
 
 Write-Host "==> Publishing WindTraffic $Version (self-contained, single-file, win-x64)" -ForegroundColor Cyan
 
@@ -39,7 +43,23 @@ if (-not (Test-Path $exe)) { throw "Published exe not found: $exe" }
 
 Write-Host "==> Published: $exe" -ForegroundColor Green
 
-# SHA-256 of the published exe (useful for interim testing; installer hash is preferred for releases)
+# --- Npcap bundling into publish output (Dependencies\) ---
+if ($FetchNpcap -or ($Installer -and -not $SkipNpcap -and -not (Test-Path $NpcapInstaller))) {
+    Write-Host "==> Fetching Npcap free installer for local packaging…" -ForegroundColor Cyan
+    & (Join-Path $PSScriptRoot "fetch-npcap.ps1")
+}
+
+$depsOut = Join-Path $OutDir "Dependencies"
+if ((Test-Path $NpcapInstaller) -and -not $SkipNpcap) {
+    New-Item -ItemType Directory -Path $depsOut -Force | Out-Null
+    Copy-Item $NpcapInstaller (Join-Path $depsOut "npcap-installer.exe") -Force
+    Write-Host "==> Bundled Npcap → $depsOut\npcap-installer.exe" -ForegroundColor Green
+    Write-Host "    NOTE: Free Npcap may not be externally redistributed without OEM rights." -ForegroundColor Yellow
+}
+else {
+    Write-Host "==> Npcap not bundled (run .\scripts\fetch-npcap.ps1 or -FetchNpcap)" -ForegroundColor DarkYellow
+}
+
 $hash = (Get-FileHash -Algorithm SHA256 $exe).Hash
 Write-Host "    SHA-256 (exe): $hash"
 
@@ -53,6 +73,11 @@ if ($Installer) {
         Write-Warning "Inno Setup 6 (ISCC.exe) not found. Install from https://jrsoftware.org/isinfo.php"
         Write-Warning "Skipping installer build. Publish output is ready at $OutDir"
         exit 0
+    }
+
+    if (-not (Test-Path $NpcapInstaller)) {
+        Write-Warning "Npcap installer missing at $NpcapInstaller — setup will not embed Npcap."
+        Write-Warning "Run: .\scripts\fetch-npcap.ps1   (or place OEM installer there)"
     }
 
     $iss = Join-Path $Root "installer\WindTraffic.iss"

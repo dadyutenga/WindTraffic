@@ -34,10 +34,10 @@ Native Windows network monitor — domain & process traffic, history, and intern
 
 ### Requirements
 - **Windows 10 21H2+ / Windows 11** (x64)
-- **Npcap** (required for packet capture): https://npcap.com/#download
+- **Npcap** (required for packet capture): bundled when OEM/local packaging allows, else download on first run — https://npcap.com/#download
 - Administrator rights (requested automatically)
 
-Npcap is **not** bundled with this installer (licensing). Install Npcap first, or follow the in-app prompt on first launch.
+**Npcap license:** Free edition cannot be externally redistributed. For public/commercial products use [Npcap OEM Redistribution](https://npcap.com/oem/redist.html). Place OEM installer at `third_party/npcap/npcap-installer.exe` before `publish.ps1 -Installer`.
 
 ### What's new
 - See CHANGELOG.md
