@@ -1,0 +1,1053 @@
+<Window x:Class="WindTraffic.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="WindTraffic — BIG LITE CODE"
+        Height="820" Width="1280"
+        MinHeight="700" MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Segoe UI"
+        Closing="Window_Closing"
+        StateChanged="Window_StateChanged">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="40"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1"
+            Background="{StaticResource BgBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ========== CUSTOM TITLE BAR (min / max / close always visible) ========== -->
+        <Grid Grid.Row="0" Background="{StaticResource SidebarBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0"
+                        IsHitTestVisible="False">
+                <Border Width="18" Height="18" CornerRadius="4" Background="{StaticResource CyanBrush}"
+                        Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <TextBlock Text="WindTraffic" FontSize="12.5" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text=" — BIG LITE CODE" FontSize="11"
+                           Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="BtnMinimize" Style="{StaticResource CaptionButtonStyle}"
+                        Content="&#xE921;" ToolTip="Minimize"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        Click="Minimize_Click"/>
+                <Button x:Name="BtnMaximize" Style="{StaticResource CaptionButtonStyle}"
+                        Content="&#xE922;" ToolTip="Maximize"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        Click="Maximize_Click"/>
+                <Button x:Name="BtnClose" Style="{StaticResource CaptionCloseButtonStyle}"
+                        Content="&#xE8BB;" ToolTip="Close"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ========== BODY ========== -->
+        <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ========== SIDEBAR ========== -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,1,0">
+            <DockPanel LastChildFill="True" Margin="0,16,0,16">
+
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,0,20,28">
+                    <Border Width="40" Height="40" CornerRadius="10" Background="{StaticResource CyanBrush}"
+                            Margin="0,0,12,0">
+                        <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource IconFont}"
+                                   FontSize="18" Foreground="#0B1220"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="WindTraffic" FontSize="16" FontWeight="Bold"
+                                   Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock Text="NETWORK MONITOR" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Bottom block: Export / Support / Account -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="16,0,16,0">
+                    <Button Style="{StaticResource AccentButtonStyle}"
+                            HorizontalAlignment="Stretch" Margin="0,0,0,14"
+                            Click="ExportData_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Export Data" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource NavItemStyle}" Margin="0,0,0,8"
+                            Click="Support_Click" Padding="10,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE897;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="14" Margin="0,0,10,0" VerticalAlignment="Center"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                            <TextBlock Text="Support" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Border Background="#121A2B" CornerRadius="12" Padding="12,10" Margin="0,4,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="34" Height="34" CornerRadius="17"
+                                    Background="#1C2A42" Margin="0,0,10,0">
+                                <TextBlock Text="&#xE77B;" FontFamily="{StaticResource IconFont}"
+                                           FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Network Admin" FontSize="12.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextBrush}"/>
+                                <TextBlock Text="Monitoring Active" FontSize="11"
+                                           Foreground="{StaticResource GreenBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Nav items -->
+                <StackPanel Margin="0,0,0,0">
+                    <Button x:Name="NavOverview" Style="{StaticResource NavItemActiveStyle}"
+                            Click="Nav_Click" Tag="overview">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8A9;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Overview" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="NavHistory" Style="{StaticResource NavItemStyle}"
+                            Click="Nav_Click" Tag="history">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE81C;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="History" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="NavProcesses" Style="{StaticResource NavItemStyle}"
+                            Click="Nav_Click" Tag="processes">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7B8;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Processes" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="NavDomains" Style="{StaticResource NavItemStyle}"
+                            Click="Nav_Click" Tag="domains">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE774;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Domains" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="NavSpeedTest" Style="{StaticResource NavItemStyle}"
+                            Click="Nav_Click" Tag="speedtest">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Speed Test" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <Grid Grid.Column="1" Margin="24,18,24,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top bar -->
+            <Grid Grid.Row="0" Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Live status -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,24,0">
+                    <Ellipse Width="8" Height="8" Fill="{StaticResource GreenBrush}" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="LiveStatusText" Text="Live Status: Active"
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Top tabs -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="TopTabDashboard" Content="Dashboard"
+                            Style="{StaticResource TopTabActiveStyle}"
+                            Click="TopTab_Click" Tag="dashboard"/>
+                    <Button x:Name="TopTabMetrics" Content="Metrics"
+                            Style="{StaticResource TopTabStyle}"
+                            Click="TopTab_Click" Tag="metrics"/>
+                    <Button x:Name="TopTabLogs" Content="Logs"
+                            Style="{StaticResource TopTabStyle}"
+                            Click="TopTab_Click" Tag="logs"/>
+                    <Button x:Name="TopTabSettings" Content="Settings"
+                            Style="{StaticResource TopTabStyle}"
+                            Click="TopTab_Click" Tag="settings"/>
+                </StackPanel>
+
+                <!-- Right: interface + icons -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox x:Name="InterfaceCombo" Style="{StaticResource InterfaceComboStyle}"
+                              SelectionChanged="InterfaceCombo_SelectionChanged"
+                              VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Margin="10,0,0,0"
+                            Content="&#xE7E7;" ToolTip="Notifications"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Margin="8,0,0,0"
+                            Content="&#xE713;" ToolTip="Settings" Click="SettingsIcon_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Content host -->
+            <Grid Grid.Row="1">
+
+                <!-- ===== OVERVIEW / DASHBOARD ===== -->
+                <Grid x:Name="ViewOverview">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*" MinHeight="220"/>
+                        <RowDefinition Height="200"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Stat cards -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Current Download -->
+                        <Border Grid.Column="0" Style="{StaticResource StatCardStyle}">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="CURRENT DOWNLOAD" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <TextBlock x:Name="DownRateValue" Text="0.00" FontSize="28"
+                                                   FontWeight="SemiBold" Foreground="{StaticResource GreenBrush}"
+                                                   FontFamily="{StaticResource MonoFont}"/>
+                                        <TextBlock x:Name="DownRateUnit" Text=" B/s" FontSize="14"
+                                                   Foreground="{StaticResource GreenBrush}"
+                                                   VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                    </StackPanel>
+                                    <Border Height="3" CornerRadius="2" Margin="0,14,40,0"
+                                            Background="#1A3A2A">
+                                        <Border x:Name="DownRateBar" Height="3" CornerRadius="2"
+                                                Background="{StaticResource GreenBrush}"
+                                                HorizontalAlignment="Left" Width="40"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}"
+                                           FontSize="28" Foreground="#1A3A2A"
+                                           HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.9"
+                                           RenderTransformOrigin="0.5,0.5">
+                                    <TextBlock.RenderTransform>
+                                        <RotateTransform Angle="180"/>
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+
+                        <!-- Current Upload -->
+                        <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="CURRENT UPLOAD" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <TextBlock x:Name="UpRateValue" Text="0.00" FontSize="28"
+                                                   FontWeight="SemiBold" Foreground="{StaticResource OrangeBrush}"
+                                                   FontFamily="{StaticResource MonoFont}"/>
+                                        <TextBlock x:Name="UpRateUnit" Text=" B/s" FontSize="14"
+                                                   Foreground="{StaticResource OrangeBrush}"
+                                                   VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                    </StackPanel>
+                                    <Border Height="3" CornerRadius="2" Margin="0,14,40,0"
+                                            Background="#3A2A10">
+                                        <Border x:Name="UpRateBar" Height="3" CornerRadius="2"
+                                                Background="{StaticResource OrangeBrush}"
+                                                HorizontalAlignment="Left" Width="40"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="&#xE898;" FontFamily="{StaticResource IconFont}"
+                                           FontSize="28" Foreground="#3A2A10"
+                                           HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Session Down -->
+                        <Border Grid.Column="4" Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="SESSION DOWN" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <TextBlock x:Name="SessionDownValue" Text="0.00" FontSize="28"
+                                               FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock x:Name="SessionDownUnit" Text=" B" FontSize="14"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <TextBlock Text="&#xE74A;" FontFamily="{StaticResource IconFont}"
+                                               FontSize="11" Foreground="{StaticResource GreenBrush}"
+                                               Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="SessionDownCaption" Text="Stable connection"
+                                               FontSize="11.5" Foreground="{StaticResource GreenBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Session Up -->
+                        <Border Grid.Column="6" Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="SESSION UP" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <TextBlock x:Name="SessionUpValue" Text="0.00" FontSize="28"
+                                               FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock x:Name="SessionUpUnit" Text=" B" FontSize="14"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource IconFont}"
+                                               FontSize="11" Foreground="{StaticResource OrangeBrush}"
+                                               Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="SessionUpCaption" Text="Monitoring session"
+                                               FontSize="11.5" Foreground="{StaticResource OrangeBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Domains + Processes -->
+                    <Grid Grid.Row="1" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Top Domains -->
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="16,14">
+                            <DockPanel>
+                                <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE774;" FontFamily="{StaticResource IconFont}"
+                                                   FontSize="15" Foreground="{StaticResource CyanBrush}"
+                                                   Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Top Domains" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <Button Content="View All" Style="{StaticResource GhostButtonStyle}"
+                                            HorizontalAlignment="Right" Padding="10,4"
+                                            Click="ViewAllDomains_Click"/>
+                                </Grid>
+
+                                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                                            HorizontalAlignment="Center" Margin="0,10,0,0">
+                                    <Ellipse Width="6" Height="6" Fill="{StaticResource CyanBrush}" Margin="3"/>
+                                    <Ellipse Width="6" Height="6" Fill="{StaticResource CardBorderBrush}" Margin="3"/>
+                                    <Ellipse Width="6" Height="6" Fill="{StaticResource CardBorderBrush}" Margin="3"/>
+                                </StackPanel>
+
+                                <DataGrid x:Name="LiveDomainsGrid" Style="{StaticResource DashboardGridStyle}"
+                                          HeadersVisibility="Column">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Domain" Binding="{Binding Name}" Width="*"/>
+                                        <DataGridTextColumn Header="Down" Binding="{Binding DownDisplay}" Width="72">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource GreenBrush}"/>
+                                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Up" Binding="{Binding UpDisplay}" Width="72">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource OrangeBrush}"/>
+                                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Total" Binding="{Binding TotalDisplay}" Width="72"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Top Processes -->
+                        <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="16,14">
+                            <DockPanel>
+                                <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE950;" FontFamily="{StaticResource IconFont}"
+                                                   FontSize="15" Foreground="{StaticResource OrangeBrush}"
+                                                   Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Top Processes" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button Style="{StaticResource IconButtonStyle}" Width="30" Height="30"
+                                                Content="&#xE71C;" Margin="0,0,6,0" ToolTip="Filter"/>
+                                        <Button Style="{StaticResource IconButtonStyle}" Width="30" Height="30"
+                                                Content="&#xE712;" ToolTip="More"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                                    <TextBlock x:Name="ProcessPageLabel" Text="Showing 0 of 0 processes"
+                                               Foreground="{StaticResource MutedBrush}" FontSize="11.5"
+                                               VerticalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button Style="{StaticResource IconButtonStyle}" Width="30" Height="30"
+                                                Content="&#xE76B;" Click="ProcessPrev_Click" Margin="0,0,6,0"/>
+                                        <Button Style="{StaticResource IconButtonStyle}" Width="30" Height="30"
+                                                Content="&#xE76C;" Click="ProcessNext_Click"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <DataGrid x:Name="LiveProcessesGrid" Style="{StaticResource DashboardGridStyle}">
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Header="Process" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="7" Height="7" Margin="0,0,8,0"
+                                                                 VerticalAlignment="Center"
+                                                                 Fill="{Binding DotBrush}"/>
+                                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="Down" Binding="{Binding DownDisplay}" Width="72">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource GreenBrush}"/>
+                                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Up" Binding="{Binding UpDisplay}" Width="72">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource OrangeBrush}"/>
+                                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Total" Binding="{Binding TotalDisplay}" Width="72"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Traffic Latency chart -->
+                    <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="18,14">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="Traffic Latency" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}"/>
+                                    <TextBlock Text="Last 60 seconds" FontSize="11.5"
+                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                            VerticalAlignment="Center">
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource GreenBrush}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Inbound" Foreground="{StaticResource TextSecondaryBrush}"
+                                               FontSize="12" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource OrangeBrush}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Outbound" Foreground="{StaticResource TextSecondaryBrush}"
+                                               FontSize="12" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                            <Canvas x:Name="LatencyCanvas" ClipToBounds="True" Background="Transparent"
+                                    SizeChanged="LatencyCanvas_SizeChanged"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ===== SPEED TEST VIEW ===== -->
+                <Grid x:Name="ViewSpeedTest" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header + controls -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Speed Test" FontSize="18" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"
+                                       Margin="0,0,16,0"/>
+                            <TextBlock x:Name="SpeedTestStatusText" Text="Ready"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       FontSize="13" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="BtnRunSpeedTest" Content="Run Test"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    Padding="18,10" Click="RunSpeedTest_Click"/>
+                            <Button x:Name="BtnCancelSpeedTest" Content="Cancel"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="14,10" Margin="10,0,0,0"
+                                    IsEnabled="False" Click="CancelSpeedTest_Click"/>
+                            <Button Content="Clear history" Style="{StaticResource GhostButtonStyle}"
+                                    Padding="12,10" Margin="10,0,0,0"
+                                    Click="ClearSpeedTestHistory_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Live meters + latest result cards -->
+                    <Grid Grid.Row="1" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="DOWNLOAD" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <TextBlock x:Name="SpeedDownValue" Text="—" FontSize="28"
+                                               FontWeight="SemiBold" Foreground="{StaticResource GreenBrush}"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock Text=" Mbps" FontSize="14"
+                                               Foreground="{StaticResource GreenBrush}"
+                                               VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SpeedDownLive" Text="" FontSize="11.5"
+                                           Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="UPLOAD" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <TextBlock x:Name="SpeedUpValue" Text="—" FontSize="28"
+                                               FontWeight="SemiBold" Foreground="{StaticResource OrangeBrush}"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock Text=" Mbps" FontSize="14"
+                                               Foreground="{StaticResource OrangeBrush}"
+                                               VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SpeedUpLive" Text="" FontSize="11.5"
+                                           Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="PING" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <TextBlock x:Name="SpeedPingValue" Text="—" FontSize="28"
+                                               FontWeight="SemiBold" Foreground="{StaticResource CyanBrush}"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock Text=" ms" FontSize="14"
+                                               Foreground="{StaticResource CyanBrush}"
+                                               VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SpeedServerText" Text="Server: —" FontSize="11.5"
+                                           Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="6" Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="JITTER" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <TextBlock x:Name="SpeedJitterValue" Text="—" FontSize="28"
+                                               FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock Text=" ms" FontSize="14"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SpeedIfaceText" Text="Interface: —" FontSize="11.5"
+                                           Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Chart + history table -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="1.2*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="16,14">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="Download / Upload trend"
+                                           FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextBrush}" Margin="0,0,0,10"/>
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource GreenBrush}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Download" Foreground="{StaticResource TextSecondaryBrush}"
+                                               FontSize="12" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource OrangeBrush}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Upload" Foreground="{StaticResource TextSecondaryBrush}"
+                                               FontSize="12" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Canvas x:Name="SpeedTestTrendCanvas" ClipToBounds="True" Background="Transparent"
+                                        MinHeight="160" SizeChanged="SpeedTestTrendCanvas_SizeChanged"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="16,14">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="Past results"
+                                           FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextBrush}" Margin="0,0,0,10"/>
+                                <DataGrid x:Name="SpeedTestHistoryGrid" Style="{StaticResource DashboardGridStyle}"
+                                          HeadersVisibility="Column"
+                                          MouseDoubleClick="SpeedTestHistory_DeleteSelected">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="When" Binding="{Binding WhenDisplay}" Width="120"/>
+                                        <DataGridTextColumn Header="Down" Binding="{Binding DownDisplay}" Width="70"/>
+                                        <DataGridTextColumn Header="Up" Binding="{Binding UpDisplay}" Width="70"/>
+                                        <DataGridTextColumn Header="Ping" Binding="{Binding PingDisplay}" Width="60"/>
+                                        <DataGridTextColumn Header="Jitter" Binding="{Binding JitterDisplay}" Width="60"/>
+                                        <DataGridTextColumn Header="Server" Binding="{Binding Server}" Width="*"/>
+                                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="70"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- ===== HISTORY VIEW ===== -->
+                <Grid x:Name="ViewHistory" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,16">
+                                <TextBlock Text="History" FontSize="18" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"
+                                           Margin="0,0,20,0"/>
+                                <ComboBox x:Name="PeriodCombo" Width="160" Style="{StaticResource InterfaceComboStyle}"
+                                          SelectionChanged="PeriodCombo_SelectionChanged">
+                                    <ComboBoxItem Content="Today" IsSelected="True" Tag="today"/>
+                                    <ComboBoxItem Content="Yesterday" Tag="yesterday"/>
+                                    <ComboBoxItem Content="This week" Tag="week"/>
+                                    <ComboBoxItem Content="This month" Tag="month"/>
+                                    <ComboBoxItem Content="Last 7 days" Tag="7d"/>
+                                    <ComboBoxItem Content="Last 30 days" Tag="30d"/>
+                                    <ComboBoxItem Content="All time" Tag="all"/>
+                                </ComboBox>
+                                <Button Content="Refresh" Style="{StaticResource GhostButtonStyle}"
+                                        Margin="10,0,0,0" Click="RefreshHistory_Click"/>
+                                <TextBlock x:Name="HistoryTotalsText" VerticalAlignment="Center"
+                                           Margin="20,0,0,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </StackPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <DockPanel Grid.Column="0">
+                                    <TextBlock DockPanel.Dock="Top" Text="Top Domains" FontWeight="SemiBold"
+                                               Foreground="{StaticResource CyanBrush}" Margin="0,0,0,8"/>
+                                    <DataGrid x:Name="HistoryDomainsGrid" Style="{StaticResource DashboardGridStyle}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Domain" Binding="{Binding Domain}" Width="*"/>
+                                            <DataGridTextColumn Header="Down" Binding="{Binding DownDisplay}" Width="80"/>
+                                            <DataGridTextColumn Header="Up" Binding="{Binding UpDisplay}" Width="80"/>
+                                            <DataGridTextColumn Header="Total" Binding="{Binding TotalDisplay}" Width="80"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </DockPanel>
+                                <DockPanel Grid.Column="2">
+                                    <TextBlock DockPanel.Dock="Top" Text="Top Processes" FontWeight="SemiBold"
+                                               Foreground="{StaticResource OrangeBrush}" Margin="0,0,0,8"/>
+                                    <DataGrid x:Name="HistoryProcessesGrid" Style="{StaticResource DashboardGridStyle}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="*"/>
+                                            <DataGridTextColumn Header="Down" Binding="{Binding DownDisplay}" Width="80"/>
+                                            <DataGridTextColumn Header="Up" Binding="{Binding UpDisplay}" Width="80"/>
+                                            <DataGridTextColumn Header="Total" Binding="{Binding TotalDisplay}" Width="80"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </DockPanel>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ===== FULL PROCESSES VIEW ===== -->
+                <Grid x:Name="ViewProcesses" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="All Processes" FontSize="18" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,12"/>
+                            <DataGrid x:Name="FullProcessesGrid" Style="{StaticResource DashboardGridStyle}">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Process" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="7" Height="7" Margin="0,0,8,0"
+                                                             VerticalAlignment="Center"
+                                                             Fill="{Binding DotBrush}"/>
+                                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Down" Binding="{Binding DownDisplay}" Width="100"/>
+                                    <DataGridTextColumn Header="Up" Binding="{Binding UpDisplay}" Width="100"/>
+                                    <DataGridTextColumn Header="Total" Binding="{Binding TotalDisplay}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ===== FULL DOMAINS VIEW ===== -->
+                <Grid x:Name="ViewDomains" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="All Domains" FontSize="18" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,12"/>
+                            <DataGrid x:Name="FullDomainsGrid" Style="{StaticResource DashboardGridStyle}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Domain" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Down" Binding="{Binding DownDisplay}" Width="100"/>
+                                    <DataGridTextColumn Header="Up" Binding="{Binding UpDisplay}" Width="100"/>
+                                    <DataGridTextColumn Header="Total" Binding="{Binding TotalDisplay}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ===== METRICS ===== -->
+                <ScrollViewer x:Name="ViewMetrics" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="Metrics" FontSize="20" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextBrush}" Margin="0,0,0,14"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource StatCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="PEAK DOWNLOAD" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock x:Name="MetricPeakDown" Text="0 B/s" FontSize="22" FontWeight="SemiBold"
+                                               Foreground="{StaticResource GreenBrush}" Margin="0,8,0,0"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="PEAK UPLOAD" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock x:Name="MetricPeakUp" Text="0 B/s" FontSize="22" FontWeight="SemiBold"
+                                               Foreground="{StaticResource OrangeBrush}" Margin="0,8,0,0"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="4" Style="{StaticResource StatCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="AVG DOWNLOAD" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock x:Name="MetricAvgDown" Text="0 B/s" FontSize="22" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" Margin="0,8,0,0"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="6" Style="{StaticResource StatCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="AVG UPLOAD" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock x:Name="MetricAvgUp" Text="0 B/s" FontSize="22" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" Margin="0,8,0,0"
+                                               FontFamily="{StaticResource MonoFont}"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Session duration" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                    <TextBlock x:Name="MetricSessionDuration" Text="0m 0s" FontSize="20" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Domains tracked" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                    <TextBlock x:Name="MetricDomainCount" Text="0" FontSize="20" FontWeight="SemiBold"
+                                               Foreground="{StaticResource CyanBrush}" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Processes tracked" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                    <TextBlock x:Name="MetricProcessCount" Text="0" FontSize="20" FontWeight="SemiBold"
+                                               Foreground="{StaticResource OrangeBrush}" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Session totals" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{StaticResource TextBrush}" Margin="0,0,0,12"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Downloaded" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                        <TextBlock x:Name="MetricTotalDown" Text="0 B" FontSize="18" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource GreenBrush}" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Uploaded" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                        <TextBlock x:Name="MetricTotalUp" Text="0 B" FontSize="18" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource OrangeBrush}" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock x:Name="MetricTopPair" Text="Top: —"
+                                           Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5" Margin="0,14,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}" Height="200">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="Last 60s throughput" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                                <Canvas x:Name="MetricsCanvas" ClipToBounds="True" Background="Transparent"
+                                        SizeChanged="MetricsCanvas_SizeChanged"/>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ===== LOGS ===== -->
+                <Grid x:Name="ViewLogs" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}" Padding="0">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="18,14,18,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Event log" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="LogCountLabel" Text="0 entries" FontSize="12"
+                                               Foreground="{StaticResource MutedBrush}" Margin="12,0,0,0"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="Clear" Style="{StaticResource GhostButtonStyle}"
+                                            Click="ClearLogs_Click" Margin="0,0,8,0"/>
+                                    <Button Content="Copy all" Style="{StaticResource GhostButtonStyle}"
+                                            Click="CopyLogs_Click"/>
+                                </StackPanel>
+                            </Grid>
+                            <ListBox x:Name="LogsList"
+                                     Background="Transparent" BorderThickness="0"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     VirtualizingPanel.IsVirtualizing="True"
+                                     VirtualizingPanel.VirtualizationMode="Recycling">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="0"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border Background="{TemplateBinding Background}" Padding="18,8">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#152033"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="70"/>
+                                                <ColumnDefinition Width="72"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding TimeDisplay}"
+                                                       FontFamily="{StaticResource MonoFont}"
+                                                       Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding LevelDisplay}"
+                                                       FontWeight="SemiBold" FontSize="11"
+                                                       Foreground="{Binding LevelBrush}"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Message}"
+                                                       Foreground="{StaticResource TextBrush}" FontSize="12.5"
+                                                       TextWrapping="Wrap"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ===== SETTINGS ===== -->
+                <ScrollViewer x:Name="ViewSettings" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+                        <TextBlock Text="Settings" FontSize="20" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextBrush}" Margin="0,0,0,14"/>
+
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Capture" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{StaticResource CyanBrush}" Margin="0,0,0,12"/>
+                                <TextBlock Text="Active adapter" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                <TextBlock x:Name="SettingsAdapterText" Text="—" Foreground="{StaticResource TextBrush}"
+                                           FontSize="13.5" Margin="0,4,0,12" TextWrapping="Wrap"/>
+                                <TextBlock Text="Status" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                <TextBlock x:Name="SettingsCaptureStatus" Text="—" Foreground="{StaticResource GreenBrush}"
+                                           FontSize="13.5" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Data retention" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{StaticResource CyanBrush}" Margin="0,0,0,12"/>
+                                <TextBlock Text="Keep raw samples for (days)" Foreground="{StaticResource MutedBrush}"
+                                           FontSize="12" Margin="0,0,0,8"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox x:Name="RetentionDaysBox" Width="80" Padding="10,8"
+                                             Background="{StaticResource InputBgBrush}"
+                                             Foreground="{StaticResource TextBrush}"
+                                             BorderBrush="{StaticResource CardBorderBrush}"
+                                             BorderThickness="1" FontSize="13"
+                                             CaretBrush="{StaticResource TextBrush}"/>
+                                    <Button Content="Save" Style="{StaticResource AccentButtonStyle}"
+                                            Margin="12,0,0,0" Padding="16,8" Click="SaveRetention_Click"/>
+                                </StackPanel>
+                                <TextBlock Text="Older raw samples are rolled up, then deleted per this policy."
+                                           Foreground="{StaticResource MutedBrush}" FontSize="11.5" Margin="0,10,0,0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Storage" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{StaticResource CyanBrush}" Margin="0,0,0,12"/>
+                                <TextBlock Text="Database path" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                                <TextBlock x:Name="SettingsDbPath" Text="—" Foreground="{StaticResource TextBrush}"
+                                           FontSize="12" Margin="0,4,0,8" TextWrapping="Wrap"
+                                           FontFamily="{StaticResource MonoFont}"/>
+                                <TextBlock x:Name="SettingsDbCount" Text="0 stored records"
+                                           Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,12"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Open folder" Style="{StaticResource GhostButtonStyle}"
+                                            Click="OpenDbFolder_Click" Margin="0,0,8,0"/>
+                                    <Button Content="Clear history" Style="{StaticResource GhostButtonStyle}"
+                                            Click="ClearHistory_Click" Margin="0,0,8,0"/>
+                                    <Button Content="Export CSV" Style="{StaticResource GhostButtonStyle}"
+                                            Click="ExportData_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="About" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{StaticResource CyanBrush}" Margin="0,0,0,12"/>
+                                <TextBlock Text="WindTraffic 1.0.0" Foreground="{StaticResource TextBrush}" FontSize="13.5"/>
+                                <TextBlock Text="BIG LITE CODE · Dady Utenga" Foreground="{StaticResource MutedBrush}"
+                                           FontSize="12.5" Margin="0,4,0,0"/>
+                                <TextBlock Text="Requires Administrator + Npcap for packet capture."
+                                           Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,8,0,0"
+                                           TextWrapping="Wrap"/>
+                                <Button Content="Open support site" Style="{StaticResource GhostButtonStyle}"
+                                        HorizontalAlignment="Left" Margin="0,12,0,0" Click="Support_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+        </Grid><!-- body: sidebar + content -->
+    </Grid><!-- root rows: titlebar + body -->
+    </Border>
+</Window>
