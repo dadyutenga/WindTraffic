@@ -45,7 +45,7 @@ Write-Host "==> Published: $exe" -ForegroundColor Green
 
 # --- Npcap bundling into publish output (Dependencies\) ---
 if ($FetchNpcap -or ($Installer -and -not $SkipNpcap -and -not (Test-Path $NpcapInstaller))) {
-    Write-Host "==> Fetching Npcap free installer for local packaging…" -ForegroundColor Cyan
+    Write-Host "==> Fetching Npcap free installer for local packaging..." -ForegroundColor Cyan
     & (Join-Path $PSScriptRoot "fetch-npcap.ps1")
 }
 
@@ -53,7 +53,7 @@ $depsOut = Join-Path $OutDir "Dependencies"
 if ((Test-Path $NpcapInstaller) -and -not $SkipNpcap) {
     New-Item -ItemType Directory -Path $depsOut -Force | Out-Null
     Copy-Item $NpcapInstaller (Join-Path $depsOut "npcap-installer.exe") -Force
-    Write-Host "==> Bundled Npcap → $depsOut\npcap-installer.exe" -ForegroundColor Green
+    Write-Host "==> Bundled Npcap -> $depsOut\npcap-installer.exe" -ForegroundColor Green
     Write-Host "    NOTE: Free Npcap may not be externally redistributed without OEM rights." -ForegroundColor Yellow
 }
 else {
@@ -76,7 +76,7 @@ if ($Installer) {
     }
 
     if (-not (Test-Path $NpcapInstaller)) {
-        Write-Warning "Npcap installer missing at $NpcapInstaller — setup will not embed Npcap."
+        Write-Warning "Npcap installer missing at $NpcapInstaller - setup will not embed Npcap."
         Write-Warning "Run: .\scripts\fetch-npcap.ps1   (or place OEM installer there)"
     }
 
